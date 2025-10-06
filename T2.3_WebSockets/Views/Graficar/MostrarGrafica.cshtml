@@ -1,0 +1,70 @@
+<div style="position: relative; height:40vh; width:80vw">
+    <canvas id="estadisticas"></canvas>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/9.0.6/signalr.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.0/chart.umd.min.js"></script>
+<script>
+    const names = ["Géneros"];
+    const ctx = document.getElementById("estadisticas").getContext('2d');
+    const conexion = new signalR.HubConnectionBuilder()
+        .withUrl("/MapacheWebSocketServer")
+        .build();
+    conexion.start().then((e) => {
+        console.log("Conexión exitosa");
+    }).catch((e) => {
+        console.log("Error al conectar");
+    });
+    let hombres = [10];
+    let mujeres = [5];
+    const data = {
+        labels: names,
+        datasets: [
+            {
+                label: "Total Hombres",
+                data: hombres,
+                backgroundColor: [
+                    "rgba(39,49,123,0.2)"
+                ],
+                borderColor: [
+                    "rgb(39,49,123)"
+                ],
+                borderWidth: 2
+            },
+            {
+                label: "Total Mujeres",
+                data: mujeres,
+                backgroundColor: [
+                    "rgba(245,39,207,0.2)"
+                ],
+                borderColor: [
+                    "rgb(245,39,207)"
+                ],
+                borderWidth: 2
+            }
+        ]
+    }
+
+    const config = {
+        type: "bar",
+        data: data,
+        options: {
+            resposive: true
+        },
+    };
+    const generos = new Chart(ctx, config);
+    conexion.on("addValue", (value) => {
+        //alert("Hola");
+        const op = parseInt(value);
+        if(op == 1){
+            hombres.push(op);
+            hombres[0] += 1;
+            generos.data.datasets[0].data = hombres;
+        }
+        else{
+            mujeres.push(op);
+            mujeres[0] += 1;
+            generos.data.datasets[1].data = mujeres;
+        }
+        generos.update();
+    });
+</script>

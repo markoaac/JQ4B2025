@@ -1,0 +1,20 @@
+<button class="btn btn-primary" id="btnHombre">Agregar Hombre</button>
+<button class="btn btn-success" id="btnMujer">Agregar Mujer</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/9.0.6/signalr.min.js"></script>
+<script>
+    const conexion = new signalR.HubConnectionBuilder()
+        .withUrl("/MapacheWebSocketServer")
+        .build();
+    conexion.start().then((e) => {
+        console.log("Conexión exitosa");
+    }).catch((e) => {
+        console.log("Error al conectar");
+    });
+    btnHombre.addEventListener("click", () =>{
+        conexion.invoke("SendGender", 1);
+    });
+    btnMujer.addEventListener("click", () =>{
+        conexion.invoke("SendGender", 2);
+    });
+</script>

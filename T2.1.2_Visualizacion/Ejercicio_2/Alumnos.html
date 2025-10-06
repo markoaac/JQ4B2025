@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <label for="anio">Año</label>
+    <input type="text" id="anio" />
+    <br />
+    <label for="inscritos">Alumnos inscritos</label>
+    <input type="text" id="inscritos" />
+    <br />
+    <button id="btnGraficar">Agregar</button>
+    <div style="position: relative; height:40vh; width:80vw">
+        <canvas id="estadisticas"></canvas>
+    </div>
+    <script src="../node_modules/chart.js/dist/chart.umd.min.js"></script>
+    <script src="Alumnos.js"></script>
+</body>
+</html>

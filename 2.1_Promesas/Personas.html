@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="contenedor">
+        <ul id="listaMujeres"></ul>
+    </div>
+    <script>
+        async function getPersonas() {
+            const response = await fetch("http://localhost:5044/api/Personas");
+            const json = await response.json();
+            const contenedor = document.getElementById("contenedor");
+            const listaMujeres = document.getElementById("listaMujeres");
+            //   for(let i = 0; i < json.length; i++){
+            //     const h6 = document.createElement("h6");
+            //     h6.innerText = json[i].nombre + " " + json[i].edad;
+            //     contenedor.appendChild(h6);
+            //   }
+            json.forEach(function (persona) {
+                if (persona.sexo == 'M') {
+                    const h6 = document.createElement("li");
+                    h6.innerText = "--" + persona.nombre + " " + persona.edad;
+                    contenedor.appendChild(h6);
+                }
+            });
+            alert("Fin de la función");
+        }
+        getPersonas();
+    </script>
+</body>
+
+</html>

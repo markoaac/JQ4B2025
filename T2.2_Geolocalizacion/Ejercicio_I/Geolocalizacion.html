@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h4 id="localizacion">--</h4>
+    <button id="btn">Obtener Ubicación</button>
+    <script>
+        const h4 = document.getElementById("localizacion");
+        const btn = document.getElementById("btn");
+
+        function obtenerUbicacion(){
+            if(navigator.geolocation){
+                navigator.geolocation.getCurrentPosition(mostrar, errores);
+            }
+            else{
+                h4.innerText = "El navegador no es compatible con geolocalización";
+            }
+        }
+
+        function mostrar(position){
+            h4.innerHTML = "Latitude: " + position.coords.latitude +
+            "<br>Longitude: " + position.coords.longitude;
+        }
+
+        function errores(error) {
+            switch (error.code) {
+                case error.PERMISSION_DENIED:
+                    x.innerHTML = "User denied the request for Geolocation."
+                    break;
+                case error.POSITION_UNAVAILABLE:
+                    x.innerHTML = "Location information is unavailable."
+                    break;
+                case error.TIMEOUT:
+                    x.innerHTML = "The request to get user location timed out."
+                    break;
+                case error.UNKNOWN_ERROR:
+                    x.innerHTML = "An unknown error occurred."
+                    break;
+            }
+        }
+
+        btn.addEventListener("click", obtenerUbicacion);
+    </script>
+</body>
+</html>
